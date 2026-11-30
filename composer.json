@@ -37,7 +37,8 @@
     "pestphp/pest-plugin-laravel": "^5.0.1",
     "pestphp/pest-plugin-livewire": "^5.0",
     "pestphp/pest-plugin-type-coverage": "^5.1",
-    "rector/rector": "^2.8.5"
+    "rector/rector": "^2.8.5",
+    "shipfastlabs/pun": "^0.4.6"
   },
   "autoload": {
     "psr-4": {
@@ -96,8 +97,8 @@
       "rector --dry-run",
       "npm run test:lint"
     ],
-    "test:types": "phpstan",
-    "test:type-coverage": "pest --type-coverage --min=100",
+    "test:types": "phpstan --memory-limit=1G",
+    "test:type-coverage": "pest --type-coverage --min=100 --memory-limit=1G",
     "test:unit": "@php artisan test --compact",
     "test": [
       "@test:lint",

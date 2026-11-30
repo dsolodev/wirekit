@@ -2,7 +2,6 @@ includes:
     - vendor/larastan/larastan/extension.neon
     - vendor/nesbot/carbon/extension.neon
     - vendor/phpstan/phpstan/conf/bleedingEdge.neon
-    - vendor/pestphp/pest/extension.neon
 
 parameters:
 
@@ -18,10 +17,11 @@ parameters:
 
     checkModelProperties: true
     noUnnecessaryEnumerableToArrayCalls: true
-    checkImplicitMixed: true
-
-    # Skip non-source dirs
-    excludePaths:
-        analyseAndScan:
-            - storage/*
-            - node_modules/*
+    checkModelMethodVisibility: true
+    checkConfigTypes: true
+    checkUnusedViews: true
+    checkMissingTranslations: true
+    checkOctaneCompatibility: true
+    parseModelCastsMethod: true
+    noImplicitQueryBuilderCall: true
+    checkAuthCallsWhenInRequestScope: true

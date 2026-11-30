@@ -108,8 +108,7 @@ jobs:
           restore-keys: composer-8.5-
 
       # Rector and PHPStan are the slowest steps by far, and both are incremental. PHPStan's cache lives
-      # in the system temp directory; do not move it under storage/, which phpstan.neon excludes from
-      # scanning and which stops Larastan resolving model properties.
+      # in the system temp directory, which is its default location.
       - name: Cache static analysis
         uses: actions/cache@v6
         with:
