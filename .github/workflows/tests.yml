@@ -107,17 +107,6 @@ jobs:
           key: composer-8.5-${{ hashFiles('composer.lock') }}
           restore-keys: composer-8.5-
 
-      # Rector and PHPStan are the slowest steps by far, and both are incremental. PHPStan's cache lives
-      # in the system temp directory, which is its default location.
-      - name: Cache static analysis
-        uses: actions/cache@v6
-        with:
-          path: |
-            storage/rector-cache
-            /tmp/phpstan
-          key: analysis-${{ github.sha }}
-          restore-keys: analysis-
-
       - name: Install Composer dependencies
         run: composer install --no-interaction --prefer-dist --optimize-autoloader
 
@@ -132,14 +121,8 @@ jobs:
       - name: Validate composer.json
         run: composer validate --strict
 
-      - name: Check code style (Pint, Rector & Prettier)
+      - name: Format, lint, analyse & type coverage (Pun & Prettier)
         run: composer test:lint
-
-      - name: Static analysis (PHPStan)
-        run: composer test:types
-
-      - name: Type coverage
-        run: composer test:type-coverage
 
   install:
     name: Installer
@@ -239,12 +222,8 @@ jobs:
 
       # This job deliberately skips `composer install`, so audit the lock file directly. Without
       # `--locked` the command aborts with "No installed packages found" and exits 1.
-      #
-      # Abandoned packages are reported but do not fail the job: `driftingly/rector-laravel` depends on
-      # the abandoned `symplify/rule-doc-generator-contracts`, a dev-only package with no replacement.
-      # Real advisories still exit non-zero.
       - name: Audit Composer dependencies
-        run: composer audit --locked --no-interaction --abandoned=report
+        run: composer audit --locked --no-interaction
 
       - name: Audit NPM dependencies
         run: npm audit --audit-level=high

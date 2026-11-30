@@ -9,7 +9,8 @@
     "nightwatch": false,
     "packages": [
         "filament/filament",
-        "filament/blueprint"
+        "filament/blueprint",
+        "shipfastlabs/pun"
     ],
     "sail": false,
     "skills": [
@@ -20,6 +21,7 @@
         "filament-development",
         "filament-security-audit",
         "planning-filament",
-        "reviewing-filament-plans"
+        "reviewing-filament-plans",
+        "pun-development"
     ]
 }

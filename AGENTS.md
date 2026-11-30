@@ -133,13 +133,6 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Faker: Use methods such as `$this->faker->word()` or `fake()->randomDigit()`. Follow existing conventions whether to use `$this->faker` or `fake()`.
 - When creating tests, make use of `php artisan make:test [options] {name}` to create a feature test, and pass `--unit` to create a unit test. Most tests should be feature tests.
 
-=== pint/core rules ===
-
-# Laravel Pint Code Formatter
-
-- If you have modified any PHP files, you must run `vendor/bin/pint --dirty --format agent` before finalizing changes to ensure your code matches the project's expected style.
-- Do not run `vendor/bin/pint --test --format agent`, simply run `vendor/bin/pint --format agent` to fix any formatting issues.
-
 === pest/core rules ===
 
 # Pest
@@ -154,5 +147,16 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Run the narrowest set of tests that covers the change. Pass a file path or `--filter=testName` to `php artisan test --compact`.
 - Rerun a test after each change to it.
 - Run `vendor/bin/pest` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
+
+=== shipfastlabs/pun/core rules ===
+
+# Pun
+
+Pun formats, lints, analyses and installs this project's PHP code. Its configuration is `pun.toml`. The dependencies stay in `composer.json` and `composer.lock`, as in any Composer project.
+
+- After you change PHP files, run `vendor/bin/pun check --fix --dirty`. It formats, applies lint fixes and reports type errors in one run. Fix every error it reports before you finish.
+- Use Pun in place of Pint, PHP-CS-Fixer, Rector and PHPStan. Do not run those tools in this project.
+- Use `vendor/bin/pun require`, `remove`, `install` and `update` for Composer packages. They read `composer.json` and write `composer.lock` as Composer does.
+- To learn what a rule checks, run `vendor/bin/pun explain <rule>`.
 
 </laravel-boost-guidelines>

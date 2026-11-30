@@ -61,7 +61,7 @@ final class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Use immutable dates everywhere, matching the `date_time_immutable` rule enforced by Pint.
+     * Use immutable dates everywhere, matching the `style/prefer-date-time-immutable` rule enforced by Pun.
      */
     private function configureDates(): void
     {

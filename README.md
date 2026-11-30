@@ -13,9 +13,9 @@ as the admin panel.
 ## ✨ Features
 
 - ✅ **Filament 5** admin panel pre-configured
-- ✅ **Rector**, **Pint**, **Prettier** for automated code quality
-- ✅ **PHPStan Level Max** (maximum strictness)
-- ✅ **100% Type Coverage** with Pest
+- ✅ **Pun** and **Prettier** for automated code quality
+- ✅ **Static analysis at PHPStan level max** (maximum strictness)
+- ✅ **100% Type Coverage**
 - ✅ **Filament Shield** roles and permissions, with the first user as super admin
 - ✅ **One-command install** that creates the database and seeds an administrator
 
@@ -141,11 +141,9 @@ to recognise, and this section is the fix.
 
 ## 🛠️ Pre-configured Development Tools
 
-- **[Pint](https://laravel.com/docs/pint)** - Code style fixer (PSR-12 + Laravel)
-- **[Rector](https://getrector.com/)** - Automated refactoring
+- **[Pun](https://punphp.com/)** - Code style fixer, automated refactoring, static analysis, and type coverage in one binary
 - **[Pest](https://pestphp.com/)** - Testing framework
 - **[Prettier](https://prettier.io/)** - JS/CSS formatter
-- **[Larastan](https://github.com/larastan/larastan)** - PHPStan for Laravel
 - **[Laravel Boost](https://laravel.com/docs/boost)** - Laravel AI Agent Starter Kit
 
 ### Available Commands
@@ -159,13 +157,11 @@ php artisan wirekit:install     # Re-run the installer on its own (safe to run r
 composer dev                    # Start development server with hot reloading, queue worker, and log monitoring
 
 # Code quality
-composer lint                   # Auto-fix code style issues and refactoring with Pint, Rector, Prettier
-composer test:lint              # Check code style issue and refactoring (dry-run) for CI/CD pipeline
+composer lint                   # Auto-fix code style issues and refactoring with Pun and Prettier
+composer test:lint              # Check code style, refactoring, static analysis, and type coverage without editing (CI/CD)
 
 # Testing
 composer test:unit              # Run the Pest test suite
-composer test:type-coverage     # Check type coverage using Pest
-composer test:types             # Run PHPStan analysis at max level
 composer test                   # Run everything above: lint, static analysis, type coverage, and tests
 
 # Maintenance
@@ -218,7 +214,7 @@ production (failing closed). Both behaviours are correct for their environment.
 
 | Default | Effect |
 |---|---|
-| `Date::use(CarbonImmutable::class)` | Dates are immutable, matching Pint's `date_time_immutable` rule. `$date->addDay()` returns a new instance instead of mutating. |
+| `Date::use(CarbonImmutable::class)` | Dates are immutable, matching Pun's `style/prefer-date-time-immutable` rule. `$date->addDay()` returns a new instance instead of mutating. |
 | `DB::prohibitDestructiveCommands(...)` | `migrate:fresh`, `db:wipe` and friends refuse to run in production. |
 | `URL::forceHttps(...)` | Generated URLs use HTTPS in production regardless of what the proxy reports. |
 | `Password::defaults(...)` | Minimum 12 characters with mixed case and numbers; also checked against known breaches in production. |
@@ -295,8 +291,7 @@ it, the default stylesheet is one less thing to build.
 
 - [Laravel Documentation](https://laravel.com/docs)
 - [Filament Documentation](https://filamentphp.com/docs)
-- [PHPStan Documentation](https://phpstan.org/user-guide/getting-started)
-- [Rector Documentation](https://getrector.com/documentation)
+- [Pun Documentation](https://punphp.com/docs)
 - [Pest Documentation](https://pestphp.com/docs)
 
 ### Packages Used
@@ -306,9 +301,8 @@ it, the default stylesheet is one less thing to build.
 - **[bezhansalleh/filament-shield](https://github.com/bezhanSalleh/filament-shield)** - Roles and permissions
 - **[spatie/laravel-permission](https://github.com/spatie/laravel-permission)** - Permission storage behind Shield
 - **[opcodesio/log-viewer](https://github.com/opcodesio/log-viewer)** - Log viewer
-- **[larastan/larastan](https://github.com/larastan/larastan)** - PHPStan for Laravel
+- **[shipfastlabs/pun](https://github.com/shipfastlabs/pun)** - Formatter, linter, and static analyser (dev)
 - **[pestphp/pest](https://github.com/pestphp/pest)** - Testing framework
-- **[driftingly/rector-laravel](https://github.com/driftingly/rector-laravel)** - Automated refactoring for Laravel
 - **[laravel/boost](https://laravel.com/docs/boost)** - MCP server and guidelines for AI coding agents (dev)
 
 ## 📝 License

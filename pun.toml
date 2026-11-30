@@ -1,11 +1,10 @@
-# Written by `pun migrate` from pint.json.
 [extensions]
 laravel = "on"
 pest = "on"
 phpunit = "on"
 carbon = "on"
 mockery = "on"
-type-coverage = "off"
+type-coverage = "on"
 
 [format]
 preset = "laravel"
@@ -25,7 +24,7 @@ preset = "laravel"
 
 [lint]
 sets = ["rector-laravel/laravel-arrayaccess-to-method-call", "rector-laravel/laravel-code-quality", "rector-laravel/laravel-collection", "rector-laravel/laravel-container-string-to-fully-qualified-name", "rector-laravel/laravel-eloquent-magic-method-to-query-builder", "rector-laravel/laravel-facade-aliases-to-full-names", "rector-laravel/laravel-factories", "rector-laravel/laravel-if-helpers", "rector-laravel/laravel-testing", "rector-laravel/laravel-type-declarations", "rector/dead-code", "rector/code-quality", "rector/coding-style", "rector/type-declaration", "rector/type-declaration-docblocks", "rector/privatization", "rector/datetime-to-carbon", "rector/rector-preset", "rector-phpunit/phpunit-code-quality", "rector/php-polyfills", "rector/php-sets"]
-exclude = ["bootstrap/providers.php", "rector.php"]
+exclude = ["bootstrap/providers.php"]
 
 [lint.rules]
 "refactor/rename-phpdoc-tag" = "error"
@@ -162,3 +161,7 @@ bleeding-edge = true
 "laravel/unused-view" = "on"
 "laravel/redundant-collection-call" = { parse-model-casts-method = true }
 "laravel/undefined-model-append" = { parse-model-casts-method = true }
+"type-coverage/constant" = { min = 100 }
+"type-coverage/param" = { min = 100 }
+"type-coverage/property" = { min = 100 }
+"type-coverage/return" = { min = 100 }
